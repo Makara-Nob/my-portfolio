@@ -1,0 +1,26 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-image: linear-gradient(to right bottom, #b83b5e, #9d3b6d, #7e3e73, #5d4070, #403e65, #353b5c, #2c3852, #273447, #273142, #262f3d, #262c39, #252a34);
+}
+
+section {
+    min-height: calc(100vh - 25rem);
+    padding-bottom: 100px;
+    scroll-margin-top: 6.5rem;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    will-change: scroll-position;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #F9FAFBE6;
+}
