@@ -124,6 +124,10 @@ function ExperienceSect() {
               <strong className="text-white">FX Rate Management &amp; Scheduler:</strong>{' '}
               Built a foreign exchange rate synchronization feature with scheduled updates, database persistence, and FX banner downloads.
             </li>
+            <li>
+              <strong className="text-white">Legacy &amp; In-House System Support (C#/.NET):</strong>{' '}
+              Investigated and resolved bugs in existing internal and legacy C#/.NET applications, troubleshooting business logic, API issues, and database queries to support daily operations.
+            </li>
           </ul>
         </article>
       </div>
