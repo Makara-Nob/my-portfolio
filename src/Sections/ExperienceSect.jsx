@@ -106,13 +106,15 @@ function ExperienceSect() {
                     aria-hidden="true"
                     className={`md:hidden absolute -left-[22px] top-5 w-3.5 h-3.5 rounded-full ring-4 border-2 border-white shadow ${nodeClass}`}
                   />
-                  <div className="relative z-10 w-full md:max-w-xl rounded-xl border border-white/20 bg-[#0b1120]/85 backdrop-blur-md p-3.5 sm:p-4 shadow-lg">
+                  <div className="relative z-10 w-full md:max-w-xl rounded-xl border border-white/20 bg-[#0b1120]/95 sm:bg-[#0b1120]/85 sm:backdrop-blur-md p-3.5 sm:p-4 shadow-lg">
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
                       <div className="flex items-center gap-3">
                         <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg border border-white/15 overflow-hidden flex items-center justify-center shrink-0">
                           <img
                             src={cpbankLogo}
                             alt={`${milestone.company} logo`}
+                            loading="lazy"
+                            decoding="async"
                             className="w-full h-full object-cover"
                           />
                         </div>
@@ -167,7 +169,7 @@ function ExperienceSect() {
                               : "md:col-start-2 md:pl-2"
                           }
                         >
-                          <article className="rounded-xl border border-white/15 bg-black/25 backdrop-blur-sm p-3.5 sm:p-4 hover:border-white/25 transition-colors">
+                          <article className="rounded-xl border border-white/15 bg-black/40 sm:bg-black/25 sm:backdrop-blur-sm p-3.5 sm:p-4 hover:border-white/25 transition-colors">
                             <h4 className="text-xs sm:text-sm font-semibold text-white mb-2 leading-snug">
                               {item.title}
                             </h4>
