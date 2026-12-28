@@ -23,15 +23,24 @@ import postgresIcon from "../assets/skills/postgresql.svg";
 import csharpIcon from "../assets/skills/csharp.svg";
 import dotnetIcon from "../assets/skills/dotnet.svg";
 import telegramIcon from "../assets/skills/telegram.svg";
-import vetmsDashboard from "../assets/projects/vetms/dashboard.jpg";
-import vetmsPatients from "../assets/projects/vetms/patients.jpg";
-import vetmsProfile from "../assets/projects/vetms/patient-profile.jpg";
-import vetmsNewPatient from "../assets/projects/vetms/new-patient.jpg";
-import vetmsLogin from "../assets/projects/vetms/login.png";
-import nagaHome from "../assets/projects/naga/home.jpg";
-import nagaProduct from "../assets/projects/naga/product-detail.jpg";
-import nagaPromo from "../assets/projects/naga/promo-popup.jpg";
-import nagaLogin from "../assets/projects/naga/login.jpg";
+import vetmsDashboard from "../assets/projects/vetms/dashboard.webp";
+import vetmsDashboardThumb from "../assets/projects/vetms/dashboard-thumb.webp";
+import vetmsPatients from "../assets/projects/vetms/patients.webp";
+import vetmsPatientsThumb from "../assets/projects/vetms/patients-thumb.webp";
+import vetmsProfile from "../assets/projects/vetms/patient-profile.webp";
+import vetmsProfileThumb from "../assets/projects/vetms/patient-profile-thumb.webp";
+import vetmsNewPatient from "../assets/projects/vetms/new-patient.webp";
+import vetmsNewPatientThumb from "../assets/projects/vetms/new-patient-thumb.webp";
+import vetmsLogin from "../assets/projects/vetms/login.webp";
+import vetmsLoginThumb from "../assets/projects/vetms/login-thumb.webp";
+import nagaHome from "../assets/projects/naga/home.webp";
+import nagaHomeThumb from "../assets/projects/naga/home-thumb.webp";
+import nagaProduct from "../assets/projects/naga/product-detail.webp";
+import nagaProductThumb from "../assets/projects/naga/product-detail-thumb.webp";
+import nagaPromo from "../assets/projects/naga/promo-popup.webp";
+import nagaPromoThumb from "../assets/projects/naga/promo-popup-thumb.webp";
+import nagaLogin from "../assets/projects/naga/login.webp";
+import nagaLoginThumb from "../assets/projects/naga/login-thumb.webp";
 
 const PROJECTS = [
   {
@@ -63,11 +72,15 @@ const PROJECTS = [
       },
     ],
     screenshots: [
-      { src: vetmsDashboard, label: "Dashboard" },
-      { src: vetmsPatients, label: "Patients List" },
-      { src: vetmsProfile, label: "Patient Profile" },
-      { src: vetmsNewPatient, label: "New Patient Form" },
-      { src: vetmsLogin, label: "Login Screen" },
+      { src: vetmsDashboard, thumb: vetmsDashboardThumb, label: "Dashboard" },
+      { src: vetmsPatients, thumb: vetmsPatientsThumb, label: "Patients List" },
+      { src: vetmsProfile, thumb: vetmsProfileThumb, label: "Patient Profile" },
+      {
+        src: vetmsNewPatient,
+        thumb: vetmsNewPatientThumb,
+        label: "New Patient Form",
+      },
+      { src: vetmsLogin, thumb: vetmsLoginThumb, label: "Login Screen" },
     ],
   },
   {
@@ -110,10 +123,10 @@ const PROJECTS = [
       },
     ],
     screenshots: [
-      { src: nagaHome, label: "Home & Categories" },
-      { src: nagaProduct, label: "Product Detail" },
-      { src: nagaPromo, label: "Promotion Popup" },
-      { src: nagaLogin, label: "Login Screen" },
+      { src: nagaHome, thumb: nagaHomeThumb, label: "Home & Categories" },
+      { src: nagaProduct, thumb: nagaProductThumb, label: "Product Detail" },
+      { src: nagaPromo, thumb: nagaPromoThumb, label: "Promotion Popup" },
+      { src: nagaLogin, thumb: nagaLoginThumb, label: "Login Screen" },
     ],
   },
   {
@@ -183,6 +196,8 @@ function ProjectGallery({
       >
         <img
           src={current.src}
+          loading="lazy"
+          decoding="async"
           alt={`${projectTitle} — ${current.label}`}
           className={`w-full transition-transform duration-300 group-hover:scale-[1.01] ${
             isMobile
@@ -190,7 +205,7 @@ function ProjectGallery({
               : "h-56 sm:h-72 object-cover object-top"
           }`}
         />
-        <span className="absolute bottom-2 right-2 rounded-md bg-black/75 px-2.5 py-1 text-[11px] font-medium text-gray-200 backdrop-blur-sm border border-white/10">
+        <span className="absolute bottom-2 right-2 rounded-md bg-black/75 px-2.5 py-1 text-[11px] font-medium text-gray-200 sm:backdrop-blur-sm border border-white/10">
           {current.label} &middot; Click to zoom
         </span>
       </button>
@@ -205,7 +220,7 @@ function ProjectGallery({
             key={shot.label}
             type="button"
             onClick={() => setActiveIndex(idx)}
-            className={`relative overflow-hidden rounded-md border bg-black/30 transition-all ${
+            className={`relative overflow-hidden rounded-md border bg-black/30 transition-opacity ${
               idx === activeIndex
                 ? "border-blue-400 ring-1 ring-blue-400 opacity-100"
                 : "border-white/15 opacity-65 hover:opacity-100"
@@ -213,7 +228,9 @@ function ProjectGallery({
             title={shot.label}
           >
             <img
-              src={shot.src}
+              src={shot.thumb}
+              loading="lazy"
+              decoding="async"
               alt={`${projectTitle} — ${shot.label} thumbnail`}
               className={`w-full h-12 sm:h-14 ${
                 isMobile ? "object-contain py-0.5" : "object-cover object-top"
@@ -270,7 +287,7 @@ function ProjectSect() {
           return (
             <article
               key={project.title}
-              className={`rounded-xl border border-white/15 bg-black/25 backdrop-blur-sm p-4 sm:p-5 flex flex-col gap-3.5 hover:border-white/25 transition-colors ${
+              className={`rounded-xl border border-white/15 bg-black/40 sm:bg-black/25 sm:backdrop-blur-sm p-4 sm:p-5 flex flex-col gap-3.5 hover:border-white/25 transition-colors ${
                 project.featured ? "md:col-span-2" : ""
               }`}
             >
