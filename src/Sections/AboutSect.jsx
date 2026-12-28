@@ -1,4 +1,5 @@
 import { FaGraduationCap, FaCertificate, FaLanguage, FaCode } from 'react-icons/fa';
+import ruppLogo from '../assets/rupp-logo.png';
 
 const FOCUS_AREAS = [
   'Enterprise Web & Banking',
@@ -58,13 +59,24 @@ function AboutSect() {
               </span>
             </div>
 
-            <div>
-              <p className="text-sm font-semibold text-white">
-                Bachelor of Computer Science
-              </p>
-              <p className="text-xs text-gray-300 mt-1">
-                Royal University of Phnom Penh (RUPP)
-              </p>
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-white/95 border border-white/20 p-0.5 flex items-center justify-center shrink-0 overflow-hidden">
+                <img
+                  src={ruppLogo}
+                  alt="Royal University of Phnom Penh (RUPP) logo"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-contain"
+                />
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-white">
+                  Bachelor of Computer Science
+                </p>
+                <p className="text-xs text-gray-300 mt-0.5">
+                  Royal University of Phnom Penh (RUPP)
+                </p>
+              </div>
             </div>
           </div>
 
@@ -88,7 +100,7 @@ function AboutSect() {
                   Khmer &middot; Native
                 </span>
                 <span className="text-xs text-gray-200 bg-white/10 border border-white/15 px-2.5 py-0.5 rounded-full">
-                  English &middot; Professional
+                  English &middot; Intermediate
                 </span>
               </div>
             </div>

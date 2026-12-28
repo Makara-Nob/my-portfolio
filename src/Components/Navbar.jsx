@@ -83,7 +83,7 @@ function Navbar() {
   };
 
   return (
-    <nav className="w-[calc(100%-1rem)] max-w-[40rem] justify-center text-[11px] sm:text-[13px] fixed top-2 md:top-3 left-1/2 -translate-x-1/2 bg-[#030712BF] bg-opacity-80 px-1.5 sm:px-2 py-2 md:py-3 rounded-full flex backdrop-blur-md z-50 shadow-lg transition-all duration-500">
+    <nav className="w-[calc(100%-1rem)] max-w-[40rem] justify-center text-[11px] sm:text-[13px] fixed top-2 md:top-3 left-1/2 -translate-x-1/2 bg-[#090d16]/80 border border-white/10 px-1.5 sm:px-2 py-2 md:py-3 rounded-full flex backdrop-blur-md z-50 shadow-xl transition-all duration-500">
       <div className="relative flex flex-nowrap items-center justify-center gap-0.5 sm:gap-1.5 md:gap-3">
       {navs.map(({ name, id }) => (
           <div key={id} className="relative shrink-0">

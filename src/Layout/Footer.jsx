@@ -1,12 +1,12 @@
 function Footer() {
   return (
-    <footer className="text-gray-300 text-sm text-center py-4">
-      <p>
-        &copy; 2026 <span className="font-bold">Nob Makara</span>. All rights reserved.
-      </p>
+    <footer className="mb-8 px-4 text-center text-gray-400">
+      <small className="mb-1.5 block text-xs">
+        &copy; 2026 Nob Makara. All rights reserved.
+      </small>
       <p className="text-xs">
-        Built with <span className="text-blue-400">React</span> &amp;{' '}
-        <span className="text-teal-400">Tailwind CSS</span>.
+        <span className="font-semibold text-gray-300">About this website:</span>{' '}
+        built with React, Tailwind CSS, Framer Motion, and Cloudflare Pages.
       </p>
     </footer>
   );

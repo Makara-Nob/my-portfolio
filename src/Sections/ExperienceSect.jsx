@@ -121,6 +121,8 @@ function ExperienceSect() {
                           <img
                             src={cpbankLogo}
                             alt={`${milestone.company} logo`}
+                            loading="lazy"
+                            decoding="async"
                             className="w-full h-full object-cover"
                           />
                         </div>

@@ -139,6 +139,8 @@ function ProjectGallery({ screenshots, projectTitle, galleryMode, onOpenLightbox
         <img
           src={current.src}
           alt={`${projectTitle} — ${current.label}`}
+          loading="lazy"
+          decoding="async"
           className={`w-full transition-transform duration-300 group-hover:scale-[1.01] ${
             isMobile
               ? 'h-72 sm:h-80 object-contain py-2'
@@ -170,6 +172,8 @@ function ProjectGallery({ screenshots, projectTitle, galleryMode, onOpenLightbox
             <img
               src={shot.src}
               alt={`${projectTitle} — ${shot.label} thumbnail`}
+              loading="lazy"
+              decoding="async"
               className={`w-full h-12 sm:h-14 ${
                 isMobile ? 'object-contain py-0.5' : 'object-cover object-top'
               }`}
@@ -266,6 +270,8 @@ function ProjectSect() {
                     <img
                       src={icon}
                       alt={`${name} logo`}
+                      loading="lazy"
+                      decoding="async"
                       className="w-3.5 h-3.5 object-contain shrink-0"
                     />
                     {name}
