@@ -2,7 +2,7 @@ import React from "react";
 import { FaFacebookF, FaGithub, FaLinkedinIn, FaTelegramPlane } from "react-icons/fa";
 import { SiUpwork } from "react-icons/si";
 
-const style = "relative z-10 text-gray-900 transition-all duration-300 group-hover:text-white size-6";
+const style = "relative z-10 text-gray-900 transition-all duration-300 group-hover:text-white size-5 sm:size-6";
 
 const socialMedias = [
   {
@@ -36,7 +36,7 @@ const socialMedias = [
 
 function SocialButtons() {
   return (
-    <div className="w-full h-auto py-16 flex items-center justify-center gap-3 flex-wrap">
+    <div className="w-full h-auto py-6 sm:py-12 flex items-center justify-center gap-2.5 sm:gap-3 flex-wrap">
       {socialMedias.map((media, id) => (
         <a
           key={id}
@@ -46,7 +46,7 @@ function SocialButtons() {
           title={media.title}
           aria-label={media.title}
         >
-          <button className="w-10 h-10 flex items-center justify-center relative overflow-hidden rounded-full bg-[#ffffff61] shadow-md shadow-slate-600 group transition-all duration-300">
+          <button className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center relative overflow-hidden rounded-full bg-[#ffffff61] shadow-md shadow-slate-600 group transition-all duration-300">
             {media.icons}
             <div className={`absolute top-full left-0 w-full h-full rounded-full ${media.color} z-0 transition-all duration-500 group-hover:top-0`}></div>
           </button>

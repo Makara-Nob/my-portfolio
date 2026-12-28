@@ -13,6 +13,8 @@ const navs = [
 function Navbar() {
   const [activeSection, setActiveSection] = useState("HOME");
   const sectionRefs = useRef({});
+  const isClickScrolling = useRef(false);
+  const scrollTimeoutRef = useRef(null);
 
   useEffect(() => {
     const updateSections = () => {
@@ -24,6 +26,8 @@ function Navbar() {
     updateSections();
 
     const handleScroll = () => {
+      if (isClickScrolling.current) return;
+
       const scrollPosition = window.scrollY + 180;
       const isAtBottom =
         window.innerHeight + window.scrollY >=
@@ -51,14 +55,31 @@ function Navbar() {
 
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
+    };
   }, []);
-  
-  
+
   const handleClick = (id) => {
+    isClickScrolling.current = true;
+    if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
+
     setActiveSection(id);
     localStorage.setItem("activeSection", id);
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+
+    const target = document.getElementById(id);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    const finishClickScroll = () => {
+      isClickScrolling.current = false;
+      window.removeEventListener("scrollend", finishClickScroll);
+    };
+
+    window.addEventListener("scrollend", finishClickScroll, { once: true });
+    scrollTimeoutRef.current = setTimeout(finishClickScroll, 900);
   };
 
   return (
@@ -70,7 +91,7 @@ function Navbar() {
               <motion.div
                 className="absolute inset-[-2px] md:inset-[-5px] rounded-3xl bg-[#37393da8] opacity-90 scale-105"
                 layoutId="activeNav"
-                transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                transition={{ type: "spring", stiffness: 380, damping: 32 }}
               />
             )}
 

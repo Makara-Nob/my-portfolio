@@ -32,6 +32,7 @@ import nginxIcon from '../assets/skills/nginx.svg';
 const SKILL_GROUPS = [
   {
     label: 'Languages',
+    accent: 'bg-amber-400',
     items: [
       { name: 'Java', icon: javaIcon },
       { name: 'C#', icon: csharpIcon },
@@ -45,10 +46,11 @@ const SKILL_GROUPS = [
   },
   {
     label: 'Frameworks & Libraries',
+    accent: 'bg-blue-400',
     items: [
       { name: 'Spring Boot', icon: springBootIcon },
       { name: '.NET', icon: dotnetIcon },
-      { name: 'Next.js (14+)', icon: nextjsIcon },
+      { name: 'Next.js', icon: nextjsIcon },
       { name: 'React.js', icon: reactIcon },
       { name: 'Node.js', icon: nodejsIcon },
       { name: 'Flutter', icon: flutterIcon },
@@ -60,6 +62,7 @@ const SKILL_GROUPS = [
   },
   {
     label: 'Databases',
+    accent: 'bg-emerald-400',
     items: [
       { name: 'PostgreSQL', icon: postgresIcon },
       { name: 'Oracle DWH', icon: oracleIcon },
@@ -68,6 +71,7 @@ const SKILL_GROUPS = [
   },
   {
     label: 'Integrations & Tools',
+    accent: 'bg-purple-400',
     items: [
       { name: 'CAMDX', icon: camdxIcon },
       { name: 'REST APIs', icon: restApiIcon },
@@ -84,30 +88,46 @@ const SKILL_GROUPS = [
 
 function SkillsSect() {
   return (
-    <section id="SKILL" className="container max-w-3xl mx-auto px-4 text-left">
-      <h2 className="text-2xl font-bold text-center text-textPrimary mb-6">
+    <section id="SKILL" className="container max-w-4xl mx-auto px-4 text-left">
+      <h2 className="text-xl sm:text-2xl font-bold text-center text-textPrimary mb-4 sm:mb-6">
         Technical Skills
       </h2>
 
-      <div className="rounded-xl border border-white/15 bg-black/20 backdrop-blur-sm p-5 flex flex-col gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {SKILL_GROUPS.map((group) => (
-          <div key={group.label} className="flex flex-col gap-2">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-300">
-              {group.label}
-            </h3>
-            <div className="flex flex-wrap gap-2">
+          <div
+            key={group.label}
+            className="rounded-xl border border-white/15 bg-black/25 backdrop-blur-sm p-4 sm:p-5 flex flex-col gap-3.5 hover:border-white/25 transition-colors"
+          >
+            <div className="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
+              <div className="flex items-center gap-2">
+                <span className={`w-2 h-2 rounded-full ${group.accent}`} aria-hidden="true" />
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-200">
+                  {group.label}
+                </h3>
+              </div>
+              <span className="text-[11px] font-medium text-gray-400 bg-white/5 border border-white/10 px-2 py-0.5 rounded-full">
+                {group.items.length}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
               {group.items.map(({ name, icon }) => (
-                <span
+                <div
                   key={name}
-                  className="inline-flex items-center gap-2 text-xs font-medium text-gray-200 bg-white/10 border border-white/15 px-3 py-1.5 rounded-full hover:bg-white/15 transition-colors"
+                  className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.06] px-2.5 py-2 hover:bg-white/15 hover:border-white/25 hover:-translate-y-0.5 transition-all duration-200"
                 >
-                  <img
-                    src={icon}
-                    alt={`${name} logo`}
-                    className="w-4 h-4 object-contain shrink-0"
-                  />
-                  {name}
-                </span>
+                  <span className="w-6 h-6 rounded-md bg-black/30 border border-white/10 flex items-center justify-center shrink-0">
+                    <img
+                      src={icon}
+                      alt={`${name} logo`}
+                      className="w-4 h-4 object-contain"
+                    />
+                  </span>
+                  <span className="text-xs font-medium text-gray-100 truncate">
+                    {name}
+                  </span>
+                </div>
               ))}
             </div>
           </div>

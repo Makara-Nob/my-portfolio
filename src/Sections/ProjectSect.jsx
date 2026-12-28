@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { FaExternalLinkAlt, FaGithub, FaYoutube, FaDesktop, FaShoppingBag, FaRobot, FaServer } from 'react-icons/fa';
 import flutterIcon from '../assets/skills/flutter.svg';
 import nodejsIcon from '../assets/skills/nodejs.svg';
 import nextjsIcon from '../assets/skills/nextjs.svg';
@@ -19,57 +20,20 @@ import vetmsPatients from '../assets/projects/vetms/patients.jpg';
 import vetmsProfile from '../assets/projects/vetms/patient-profile.jpg';
 import vetmsNewPatient from '../assets/projects/vetms/new-patient.jpg';
 import vetmsLogin from '../assets/projects/vetms/login.png';
+import nagaHome from '../assets/projects/naga/home.jpg';
+import nagaProduct from '../assets/projects/naga/product-detail.jpg';
+import nagaPromo from '../assets/projects/naga/promo-popup.jpg';
+import nagaLogin from '../assets/projects/naga/login.jpg';
 
 const PROJECTS = [
   {
-    title: 'NAGA Shopping App',
-    subtitle: 'Full-Stack E-Commerce | Flutter, Node.js, Next.js',
-    description:
-      'Developed an e-commerce platform spanning a Flutter mobile app, Node.js backend, and Next.js admin dashboard, including product management, order tracking, and role-based access control.',
-    tags: [
-      { name: 'Flutter', icon: flutterIcon },
-      { name: 'Node.js', icon: nodejsIcon },
-      { name: 'Next.js', icon: nextjsIcon },
-      { name: 'RBAC', icon: rbacIcon },
-    ],
-    links: [
-      { label: 'Frontend (GitHub)', url: 'https://github.com/Makara-Nob/E-commerce_Frontend' },
-      { label: 'Backend (GitHub)', url: 'https://github.com/Makara-Nob/E-commerce_backend' },
-    ],
-  },
-  {
-    title: 'Smart Parking AI Assistant',
-    subtitle: 'Python AI/ML Microservice',
-    description:
-      'Built a Python microservice using open-source LLMs and a Retrieval-Augmented Generation (RAG) document pipeline backed by a vector database to answer domain-specific customer queries.',
-    tags: [
-      { name: 'Python', icon: pythonIcon },
-      { name: 'RAG', icon: ragIcon },
-      { name: 'Vector DB', icon: vectorDbIcon },
-      { name: 'LLMs', icon: llmIcon },
-    ],
-    links: [
-      { label: 'github.com/Makara-Nob/parking_mobile_llm', url: 'https://github.com/Makara-Nob/parking_mobile_llm' },
-    ],
-  },
-  {
-    title: 'E-Commerce & Retail Backend Systems',
-    subtitle: 'Shopping Cart / Phone Shop',
-    description:
-      'Built Java Spring Boot backend applications with REST APIs, Spring Security, JWT authentication, permission-based access control, PostgreSQL, validation, pagination, reporting, and bulk product import.',
-    tags: [
-      { name: 'Java', icon: javaIcon },
-      { name: 'Spring Boot', icon: springBootIcon },
-      { name: 'Spring Security', icon: springSecurityIcon },
-      { name: 'PostgreSQL', icon: postgresIcon },
-    ],
-    links: [
-      { label: 'Shopping Cart Backend (GitHub)', url: 'https://github.com/Makara-Nob/Shopping_Cart_Backend' },
-    ],
-  },
-  {
     title: 'VetMS — Veterinary Clinic Management System',
-    subtitle: 'Live Production Desktop App | C#, .NET 8, Blazor Hybrid, PostgreSQL',
+    subtitle: 'Live Production Desktop App',
+    badge: 'Live in Production',
+    badgeColor: 'text-emerald-200 bg-emerald-500/15 border-emerald-400/30',
+    icon: FaDesktop,
+    iconBg: 'bg-emerald-500/15 border-emerald-400/30 text-emerald-300',
+    featured: true,
     description:
       'Built and deployed a live Windows desktop clinic management application for a veterinary business using .NET 8 Blazor Hybrid (WinForms + WebView) and PostgreSQL. Includes customer and pet profiles, appointments, medical & CBC records, medication tracking, QuestPDF document generation, Telegram alerts, and an installer with auto-update support.',
     tags: [
@@ -79,8 +43,8 @@ const PROJECTS = [
       { name: 'Telegram Bot API', icon: telegramIcon },
     ],
     links: [
-      { label: 'github.com/Makara-Nob/vet-ms', url: 'https://github.com/Makara-Nob/vet-ms' },
-      { label: 'Post (Facebook)', url: 'https://www.facebook.com/share/p/1AJoQ5ChcF/' },
+      { label: 'GitHub', url: 'https://github.com/Makara-Nob/vet-ms', type: 'github' },
+      { label: 'Post (Facebook)', url: 'https://www.facebook.com/share/p/1AJoQ5ChcF/', type: 'external' },
     ],
     screenshots: [
       { src: vetmsDashboard, label: 'Dashboard' },
@@ -90,11 +54,80 @@ const PROJECTS = [
       { src: vetmsLogin, label: 'Login Screen' },
     ],
   },
+  {
+    title: 'NAGA Shopping App',
+    subtitle: 'Full-Stack E-Commerce Platform',
+    badge: 'Mobile + Web',
+    badgeColor: 'text-blue-200 bg-blue-500/15 border-blue-400/30',
+    icon: FaShoppingBag,
+    iconBg: 'bg-blue-500/15 border-blue-400/30 text-blue-300',
+    featured: true,
+    galleryMode: 'mobile',
+    description:
+      'Developed an e-commerce platform spanning a Flutter mobile app, Node.js backend, and Next.js admin dashboard, including product management, order tracking, and role-based access control.',
+    tags: [
+      { name: 'Flutter', icon: flutterIcon },
+      { name: 'Node.js', icon: nodejsIcon },
+      { name: 'Next.js', icon: nextjsIcon },
+      { name: 'RBAC', icon: rbacIcon },
+    ],
+    links: [
+      { label: 'Mobile App', url: 'https://github.com/Makara-Nob/E-commerce_Frontend', type: 'github' },
+      { label: 'Admin Web', url: 'https://github.com/Makara-Nob/E_commerce_management_web', type: 'github' },
+      { label: 'Backend', url: 'https://github.com/Makara-Nob/E-commerce_backend', type: 'github' },
+      { label: 'Demo Video', url: 'https://youtu.be/gvbg4fSEmw8', type: 'youtube' },
+    ],
+    screenshots: [
+      { src: nagaHome, label: 'Home & Categories' },
+      { src: nagaProduct, label: 'Product Detail' },
+      { src: nagaPromo, label: 'Promotion Popup' },
+      { src: nagaLogin, label: 'Login Screen' },
+    ],
+  },
+  {
+    title: 'Smart Parking AI Assistant',
+    subtitle: 'Python AI/ML Microservice',
+    badge: 'RAG & LLMs',
+    badgeColor: 'text-purple-200 bg-purple-500/15 border-purple-400/30',
+    icon: FaRobot,
+    iconBg: 'bg-purple-500/15 border-purple-400/30 text-purple-300',
+    description:
+      'Built a Python microservice using open-source LLMs and a Retrieval-Augmented Generation (RAG) document pipeline backed by a vector database to answer domain-specific customer queries.',
+    tags: [
+      { name: 'Python', icon: pythonIcon },
+      { name: 'RAG', icon: ragIcon },
+      { name: 'Vector DB', icon: vectorDbIcon },
+      { name: 'LLMs', icon: llmIcon },
+    ],
+    links: [
+      { label: 'GitHub', url: 'https://github.com/Makara-Nob/parking_mobile_llm', type: 'github' },
+    ],
+  },
+  {
+    title: 'E-Commerce & Retail Backend Systems',
+    subtitle: 'Shopping Cart / Phone Shop APIs',
+    badge: 'Backend & Security',
+    badgeColor: 'text-amber-200 bg-amber-500/15 border-amber-400/30',
+    icon: FaServer,
+    iconBg: 'bg-amber-500/15 border-amber-400/30 text-amber-300',
+    description:
+      'Built Java Spring Boot backend applications with REST APIs, Spring Security, JWT authentication, permission-based access control, PostgreSQL, validation, pagination, reporting, and bulk product import.',
+    tags: [
+      { name: 'Java', icon: javaIcon },
+      { name: 'Spring Boot', icon: springBootIcon },
+      { name: 'Spring Security', icon: springSecurityIcon },
+      { name: 'PostgreSQL', icon: postgresIcon },
+    ],
+    links: [
+      { label: 'Shopping Cart Backend', url: 'https://github.com/Makara-Nob/Shopping_Cart_Backend', type: 'github' },
+    ],
+  },
 ];
 
-function ProjectGallery({ screenshots, projectTitle, onOpenLightbox }) {
+function ProjectGallery({ screenshots, projectTitle, galleryMode, onOpenLightbox }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const current = screenshots[activeIndex];
+  const isMobile = galleryMode === 'mobile';
 
   return (
     <div className="flex flex-col gap-2 pt-1">
@@ -106,20 +139,28 @@ function ProjectGallery({ screenshots, projectTitle, onOpenLightbox }) {
         <img
           src={current.src}
           alt={`${projectTitle} — ${current.label}`}
-          className="w-full h-56 sm:h-72 object-cover object-top transition-transform duration-300 group-hover:scale-[1.01]"
+          className={`w-full transition-transform duration-300 group-hover:scale-[1.01] ${
+            isMobile
+              ? 'h-72 sm:h-80 object-contain py-2'
+              : 'h-56 sm:h-72 object-cover object-top'
+          }`}
         />
         <span className="absolute bottom-2 right-2 rounded-md bg-black/75 px-2.5 py-1 text-[11px] font-medium text-gray-200 backdrop-blur-sm border border-white/10">
           {current.label} &middot; Click to zoom
         </span>
       </button>
 
-      <div className="grid grid-cols-5 gap-2">
+      <div
+        className={`grid gap-2 ${
+          screenshots.length === 4 ? 'grid-cols-4' : 'grid-cols-5'
+        }`}
+      >
         {screenshots.map((shot, idx) => (
           <button
             key={shot.label}
             type="button"
             onClick={() => setActiveIndex(idx)}
-            className={`relative overflow-hidden rounded-md border transition-all ${
+            className={`relative overflow-hidden rounded-md border bg-black/30 transition-all ${
               idx === activeIndex
                 ? 'border-blue-400 ring-1 ring-blue-400 opacity-100'
                 : 'border-white/15 opacity-65 hover:opacity-100'
@@ -129,7 +170,9 @@ function ProjectGallery({ screenshots, projectTitle, onOpenLightbox }) {
             <img
               src={shot.src}
               alt={`${projectTitle} — ${shot.label} thumbnail`}
-              className="w-full h-12 sm:h-14 object-cover object-top"
+              className={`w-full h-12 sm:h-14 ${
+                isMobile ? 'object-contain py-0.5' : 'object-cover object-top'
+              }`}
             />
           </button>
         ))}
@@ -163,71 +206,102 @@ function ProjectSect() {
   }, [lightbox]);
 
   return (
-    <section id="PROJECT" className="container max-w-3xl mx-auto px-4 text-left">
-      <h2 className="text-2xl font-bold text-center text-textPrimary mb-6">
+    <section id="PROJECT" className="container max-w-4xl mx-auto px-4 text-left">
+      <h2 className="text-xl sm:text-2xl font-bold text-center text-textPrimary mb-4 sm:mb-6">
         Technical Projects
       </h2>
 
-      <div className="flex flex-col gap-4">
-        {PROJECTS.map((project) => (
-          <article
-            key={project.title}
-            className="rounded-xl border border-white/15 bg-black/20 backdrop-blur-sm p-5 flex flex-col gap-3"
-          >
-            <div>
-              <h3 className="text-base font-semibold text-white">
-                {project.title}
-              </h3>
-              <p className="text-xs font-medium text-gray-300 mt-0.5">
-                {project.subtitle}
-              </p>
-            </div>
-
-            <p className="text-sm text-gray-200 leading-relaxed">
-              {project.description}
-            </p>
-
-            {project.screenshots && project.screenshots.length > 0 && (
-              <ProjectGallery
-                screenshots={project.screenshots}
-                projectTitle={project.title}
-                onOpenLightbox={(items, index) => setLightbox({ items, index })}
-              />
-            )}
-
-            <div className="flex flex-wrap gap-2">
-              {project.tags.map(({ name, icon }) => (
-                <span
-                  key={name}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-200 bg-white/10 border border-white/15 px-2.5 py-1 rounded-full"
-                >
-                  <img
-                    src={icon}
-                    alt={`${name} logo`}
-                    className="w-3.5 h-3.5 object-contain shrink-0"
-                  />
-                  {name}
-                </span>
-              ))}
-            </div>
-
-            {project.links && project.links.length > 0 && (
-              <div className="flex flex-wrap gap-4">
-                {project.links.map((item) => (
-                  <a
-                    key={item.url}
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs font-medium text-blue-300 hover:underline w-fit"
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {PROJECTS.map((project) => {
+          const Icon = project.icon;
+          return (
+            <article
+              key={project.title}
+              className={`rounded-xl border border-white/15 bg-black/25 backdrop-blur-sm p-4 sm:p-5 flex flex-col gap-3.5 hover:border-white/25 transition-colors ${
+                project.featured ? 'md:col-span-2' : ''
+              }`}
+            >
+              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 pb-2.5 border-b border-white/10">
+                <div className="flex items-start gap-3">
+                  <span
+                    className={`w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 mt-0.5 ${project.iconBg}`}
                   >
-                    {item.label} &rarr;
-                  </a>
+                    <Icon className="w-4 h-4" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h3 className="text-sm sm:text-base font-semibold text-white leading-snug">
+                      {project.title}
+                    </h3>
+                    <p className="text-xs font-medium text-gray-300 mt-0.5">
+                      {project.subtitle}
+                    </p>
+                  </div>
+                </div>
+                <span
+                  className={`w-fit text-[11px] font-medium border px-2.5 py-0.5 rounded-full shrink-0 ${project.badgeColor}`}
+                >
+                  {project.badge}
+                </span>
+              </div>
+
+              <p className="text-xs sm:text-sm text-gray-200 leading-relaxed">
+                {project.description}
+              </p>
+
+              {project.screenshots && project.screenshots.length > 0 && (
+                <ProjectGallery
+                  screenshots={project.screenshots}
+                  projectTitle={project.title}
+                  galleryMode={project.galleryMode}
+                  onOpenLightbox={(items, index) => setLightbox({ items, index })}
+                />
+              )}
+
+              <div className="flex flex-wrap gap-2 mt-auto pt-1">
+                {project.tags.map(({ name, icon }) => (
+                  <span
+                    key={name}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-200 bg-white/[0.07] border border-white/15 px-2.5 py-1 rounded-lg"
+                  >
+                    <img
+                      src={icon}
+                      alt={`${name} logo`}
+                      className="w-3.5 h-3.5 object-contain shrink-0"
+                    />
+                    {name}
+                  </span>
                 ))}
               </div>
-            )}
-          </article>
-        ))}
+
+              {project.links && project.links.length > 0 && (
+                <div className="flex flex-wrap gap-2 pt-1 border-t border-white/10">
+                  {project.links.map((item) => (
+                    <a
+                      key={item.url}
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg border transition-colors ${
+                        item.type === 'youtube'
+                          ? 'text-red-200 bg-red-500/15 hover:bg-red-500/25 border-red-400/30'
+                          : 'text-blue-200 bg-blue-500/10 hover:bg-blue-500/20 border-blue-400/25'
+                      }`}
+                    >
+                      {item.type === 'github' ? (
+                        <FaGithub className="w-3.5 h-3.5" aria-hidden="true" />
+                      ) : item.type === 'youtube' ? (
+                        <FaYoutube className="w-3.5 h-3.5" aria-hidden="true" />
+                      ) : (
+                        <FaExternalLinkAlt className="w-3 h-3" aria-hidden="true" />
+                      )}
+                      {item.label}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </article>
+          );
+        })}
       </div>
 
       {lightbox && (

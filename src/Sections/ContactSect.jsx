@@ -1,7 +1,7 @@
 function ContactSect() {
   return (
     <section id="CONTACT" className="container max-w-3xl mx-auto px-4 text-left">
-      <h2 className="text-2xl font-bold text-center text-textPrimary mb-6">
+      <h2 className="text-xl sm:text-2xl font-bold text-center text-textPrimary mb-4 sm:mb-6">
         Contact
       </h2>
 
