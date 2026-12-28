@@ -1,10 +1,15 @@
-import { FaGraduationCap, FaCertificate, FaLanguage, FaCode } from 'react-icons/fa';
-import ruppLogo from '../assets/rupp-logo.png';
+import {
+  FaGraduationCap,
+  FaCertificate,
+  FaLanguage,
+  FaCode,
+} from "react-icons/fa";
+import ruppLogo from "../assets/rupp-logo.png";
 
 const FOCUS_AREAS = [
-  'Enterprise Web & Banking',
-  'REST APIs & Integrations',
-  'Python RAG & Applied AI',
+  "Enterprise Web & Banking",
+  "REST APIs & Integrations",
+  "Python RAG & Applied AI",
 ];
 
 function AboutSect() {
@@ -27,7 +32,9 @@ function AboutSect() {
           </div>
 
           <p className="text-sm sm:text-base text-gray-200 leading-relaxed">
-            I build reliable enterprise systems from the database up—turning complex business workflows into clean APIs and responsive web applications. With hands-on experience across Java, Spring Boot, Next.js, TypeScript, and relational databases, I focus on system integration, secure authentication, and maintainable backend architecture. Beyond core full-stack engineering, I also build Python-based AI microservices powered by Retrieval-Augmented Generation (RAG).
+            Full-Stack Developer experienced in building banking applications
+            with Java, Spring Boot, Next.js and TypeScript. Skilled in REST
+            APIs, system integration and authentication.
           </p>
 
           <div className="flex flex-wrap gap-2 pt-1">
@@ -64,8 +71,6 @@ function AboutSect() {
                 <img
                   src={ruppLogo}
                   alt="Royal University of Phnom Penh (RUPP) logo"
-                  loading="lazy"
-                  decoding="async"
                   className="w-full h-full object-contain"
                 />
               </div>
@@ -92,10 +97,14 @@ function AboutSect() {
 
             <div className="space-y-2.5">
               <p className="text-xs sm:text-sm text-gray-200">
-                <span className="font-medium text-white">CCNA:</span> Introduction to Networks (70 hours, Cisco, 2024)
+                <span className="font-medium text-white">CCNA:</span>{" "}
+                Introduction to Networks (70 hours, Cisco, 2024)
               </p>
               <div className="flex flex-wrap items-center gap-2">
-                <FaLanguage className="w-4 h-4 text-gray-300 shrink-0" aria-hidden="true" />
+                <FaLanguage
+                  className="w-4 h-4 text-gray-300 shrink-0"
+                  aria-hidden="true"
+                />
                 <span className="text-xs text-gray-200 bg-white/10 border border-white/15 px-2.5 py-0.5 rounded-full">
                   Khmer &middot; Native
                 </span>

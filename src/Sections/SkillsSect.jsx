@@ -121,8 +121,6 @@ function SkillsSect() {
                     <img
                       src={icon}
                       alt={`${name} logo`}
-                      loading="lazy"
-                      decoding="async"
                       className="w-4 h-4 object-contain"
                     />
                   </span>

@@ -1,11 +1,10 @@
-import React from 'react'
-import Navbar from '../Components/Navbar'
+import Navbar from "../Components/Navbar";
 function Header() {
   return (
     <header>
-        <Navbar/>
+      <Navbar />
     </header>
-  )
+  );
 }
 
-export default Header
+export default Header;
