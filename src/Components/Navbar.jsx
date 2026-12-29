@@ -28,7 +28,6 @@ function Navbar() {
     const handleScroll = () => {
       if (isClickScrolling.current) return;
 
-      const scrollPosition = window.scrollY + 180;
       const isAtBottom =
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 20;
@@ -38,8 +37,10 @@ function Navbar() {
       if (isAtBottom) {
         currentSection = "CONTACT";
       } else {
-        Object.entries(sectionRefs.current).forEach(([id, section]) => {
-          if (section && section.offsetTop <= scrollPosition) {
+        navs.forEach(({ id }) => {
+          const section =
+            sectionRefs.current[id] || document.getElementById(id);
+          if (section && section.getBoundingClientRect().top <= 180) {
             currentSection = id;
           }
         });

@@ -21,7 +21,7 @@ function AboutSect() {
 
       <div className="flex flex-col gap-4">
         {/* Main Bio Card */}
-        <div className="rounded-xl border border-white/15 bg-black/25 backdrop-blur-sm p-4 sm:p-6 space-y-4 hover:border-white/25 transition-colors">
+        <div className="rounded-xl border border-white/15 bg-[#0d1322]/90 md:bg-black/25 md:backdrop-blur-sm p-4 sm:p-6 space-y-4 hover:border-white/25 transition-colors">
           <div className="flex items-center gap-2 pb-2 border-b border-white/10">
             <span className="w-7 h-7 rounded-lg bg-blue-500/15 border border-blue-400/30 flex items-center justify-center text-blue-300 shrink-0">
               <FaCode className="w-3.5 h-3.5" aria-hidden="true" />
@@ -51,7 +51,7 @@ function AboutSect() {
 
         {/* Education & Credentials Bento Row */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="rounded-xl border border-white/15 bg-black/25 backdrop-blur-sm p-4 sm:p-5 flex flex-col gap-3 hover:border-white/25 transition-colors">
+          <div className="rounded-xl border border-white/15 bg-[#0d1322]/90 md:bg-black/25 md:backdrop-blur-sm p-4 sm:p-5 flex flex-col gap-3 hover:border-white/25 transition-colors">
             <div className="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
               <div className="flex items-center gap-2">
                 <span className="w-7 h-7 rounded-lg bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-300 shrink-0">
@@ -85,7 +85,7 @@ function AboutSect() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-white/15 bg-black/25 backdrop-blur-sm p-4 sm:p-5 flex flex-col gap-3 hover:border-white/25 transition-colors">
+          <div className="rounded-xl border border-white/15 bg-[#0d1322]/90 md:bg-black/25 md:backdrop-blur-sm p-4 sm:p-5 flex flex-col gap-3 hover:border-white/25 transition-colors">
             <div className="flex items-center gap-2 pb-2 border-b border-white/10">
               <span className="w-7 h-7 rounded-lg bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-purple-300 shrink-0">
                 <FaCertificate className="w-3.5 h-3.5" aria-hidden="true" />

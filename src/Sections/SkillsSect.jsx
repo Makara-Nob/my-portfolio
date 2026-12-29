@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import javaIcon from "../assets/skills/java.svg";
 import csharpIcon from "../assets/skills/csharp.svg";
 import jsIcon from "../assets/skills/javascript.svg";
@@ -86,6 +87,32 @@ const SKILL_GROUPS = [
   },
 ];
 
+const cardVariants = {
+  hidden: { opacity: 0, y: 22, scale: 0.98 },
+  visible: (idx) => ({
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      duration: 0.4,
+      delay: idx * 0.08,
+      ease: 'easeOut',
+      when: 'beforeChildren',
+      staggerChildren: 0.035,
+    },
+  }),
+};
+
+const tileVariants = {
+  hidden: { opacity: 0, y: 10, scale: 0.92 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { type: 'spring', stiffness: 320, damping: 24 },
+  },
+};
+
 function SkillsSect() {
   return (
     <section id="SKILL" className="container max-w-4xl mx-auto px-4 text-left">
@@ -94,9 +121,14 @@ function SkillsSect() {
       </h2>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {SKILL_GROUPS.map((group) => (
-          <div
+        {SKILL_GROUPS.map((group, groupIdx) => (
+          <motion.div
             key={group.label}
+            custom={groupIdx}
+            variants={cardVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.15 }}
             className="rounded-xl border border-white/15 bg-black/40 sm:bg-black/25 sm:backdrop-blur-sm p-4 sm:p-5 flex flex-col gap-3.5 hover:border-white/25 transition-colors"
           >
             <div className="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
@@ -116,9 +148,11 @@ function SkillsSect() {
 
             <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
               {group.items.map(({ name, icon }) => (
-                <div
+                <motion.div
                   key={name}
-                  className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.06] px-2.5 py-2 sm:hover:bg-white/15 sm:hover:border-white/25 sm:hover:-translate-y-0.5 sm:transition-all sm:duration-200"
+                  variants={tileVariants}
+                  whileHover={{ y: -2, scale: 1.03 }}
+                  className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.06] px-2.5 py-2 sm:hover:bg-white/15 sm:hover:border-white/25 transition-colors duration-200"
                 >
                   <span className="w-6 h-6 rounded-md bg-black/30 border border-white/10 flex items-center justify-center shrink-0">
                     <img
@@ -132,10 +166,10 @@ function SkillsSect() {
                   <span className="text-xs font-medium text-gray-100 truncate">
                     {name}
                   </span>
-                </div>
+                </motion.div>
               ))}
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
     </section>
